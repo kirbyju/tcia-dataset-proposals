@@ -5,21 +5,17 @@ description: Guide TCIA dataset proposals and narrative documentation across the
 
 # Review a TCIA Dataset Proposal
 
-## Freshness gate — run first
+## Check for updates
 
-Before reading the proposal package, loading references, or beginning any substantive review, run:
+Before reviewing, run:
 
 ```bash
 python3 "<this-skill-directory>/scripts/check_freshness.py" check --max-age-hours 24
 ```
 
-Resolve `<this-skill-directory>` to the directory containing this `SKILL.md`. The script always verifies the installed files against the bundled checksum manifest. It contacts the public GitHub repository only when there is no cached result for this installed version or the cached check is at least 24 hours old.
+If `update_required`, automatically update the complete installed skill from [its GitHub source](https://github.com/kirbyju/tcia-dataset-proposals/tree/main/skills/review-tcia-dataset-proposal), rerun the check with `--force`, and read the updated instructions before continuing. Limit replacement to skill-managed files; no backup or routine user confirmation is needed. Continue on `current` or `current_cached`.
 
-- On `current` or `current_cached`, continue with the review.
-- On `update_required` or `local_modified`, stop before reviewing the package. Tell the user that the installed skill is not current, include the reported local and remote versions or changed files, and direct them to the reported `update_url` to reinstall or update the skill.
-- On `unverified`, do not imply that the installed guidance is current. Report the network or verification error and retry when GitHub access is available. Proceed only if the user explicitly accepts using unverified guidance.
-
-Do not replace this gate with a per-question GitHub request, and do not silently use remote `SKILL.md` content with older installed references or scripts.
+For `local_modified`, inspect the differences and ask before overwriting intentional or unexplained customizations. If verification or updating fails, report the specific error; do not claim the guidance is current. Proceed with unverified guidance only if the user accepts it.
 
 ## Objective
 
